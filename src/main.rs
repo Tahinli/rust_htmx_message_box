@@ -1,15 +1,8 @@
-use askama::Template;
+use message_box::start;
 
-#[derive(Debug, Template)]
-#[template(path = "hello.html")]
-struct Hello<'a> {
-    name: &'a str,
-}
-
-fn main() {
+#[tokio::main]
+async fn main() {
     println!("Hello, world!");
 
-    let hello = Hello { name: "Tahinli" };
-
-    println!("{}", hello.render().unwrap());
+    start().await;
 }
